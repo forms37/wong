@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oportunidades Laborales - Corporación E. Wong | INPE</title>
+  <style>
+    :root {
+      --primary: #c41e3a;
+      --primary-dark: #9a1830;
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --text: #222;
+      --muted: #666;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 1.2rem 1rem;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 0.3rem; font-size: 1.4rem; }
+    header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+    .container { max-width: 900px; margin: 0 auto; padding: 1rem; }
+    .note {
+      background: #fff8e6;
+      border-left: 4px solid #f0ad4e;
+      padding: 0.8rem 1rem;
+      margin: 1rem 0;
+      border-radius: 4px;
+      font-size: 0.95rem;
+    }
+    .eml-selector {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 1rem 0;
+    }
+    .eml-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 0.8rem;
+      border: 2px solid var(--primary);
+      background: white;
+      color: var(--primary);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      text-align: center;
+    }
+    .eml-btn.active, .eml-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+    .profiles { display: grid; gap: 1rem; }
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .card h3 { margin: 0 0 0.4rem; color: var(--primary); }
+    .badge {
+      display: inline-block;
+      background: #eee;
+      padding: 0.2rem 0.5rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      margin-right: 0.3rem;
+    }
+    .details { display: none; margin-top: 0.8rem; font-size: 0.95rem; }
+    .details.show { display: block; }
+    .details ul { margin: 0.4rem 0; padding-left: 1.2rem; }
+    .btn-detail, .btn-apply {
+      margin-top: 0.6rem;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-detail { background: #eee; }
+    .btn-apply {
+      background: var(--primary);
+      color: white;
+      margin-left: 0.5rem;
+    }
+    .btn-apply:hover { background: var(--primary-dark); }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Oportunidades Laborales</h1>
+    <p>Convenio Corporación E. Wong – INPE</p>
+  </header>
+
+  <div class="container">
+    <div class="note">
+      <strong>Importante:</strong> Las sedes no son excluyentes. Se busca que el puesto sea lo más cercano posible a tu domicilio, pero puedes postular a sedes más lejanas si te interesa especialmente ese perfil o puesto.
+    </div>
+
+    <h2>Selecciona tu Establecimiento (EML)</h2>
+    <div class="eml-selector">
+      <button class="eml-btn active" data-eml="surquillo">EML Surquillo</button>
+      <button class="eml-btn" data-eml="limanorte">EML Lima Norte</button>
+      <button class="eml-btn" data-eml="callao">EML Callao</button>
+    </div>
+
+    <div id="profiles" class="profiles"></div>
+
+    <div class="note" style="margin-top: 1.5rem;">
+      Al postular llenarás un formulario corto. El registro no garantiza conformar la prelista ni ser seleccionado o contratado. La Corporación realiza la evaluación final.
+    </div>
+  </div>
+
+  <footer>
+    Proyecto de Reinserción Laboral · Solo para personas de Medio Libre
+  </footer>
+
+  <script>
+    // Datos de perfiles (basados en requerimientos y protocolo)
+    const profiles = [
+      {
+        id: "counter",
+        name: "Counter / Empaquetador",
+        company: "Mediterráneo",
+        gender: "Hombre / Mujer",
+        experience: "Sin experiencia",
+        availability: "Tiempo parcial (PT)",
+        functions: ["Apoyar en el proceso de empaquetado y entrega del producto al cliente", "Garantizar el orden y limpieza de los equipos y espacio de trabajo"],
+        competencies: ["Vocación de servicio", "Comunicación", "Trabajo en equipo"],
+        dress: "Camisa/Blusa blanca, pantalón negro, zapatillas negras",
+        benefits: "CTS, vacaciones, gratificación, seguro, asignación familiar, escolaridad",
+        sedes: ["Aranibar (San Isidro)", "Mall del Sur (San Juan de Miraflores)", "La Marina (San Miguel)", "Benavides (Miraflores)", "Chacarilla (Surco)"],
+        emls: ["surquillo", "limanorte", "callao"]
+      },
+      {
+        id: "repartidor",
+        name: "Repartidor de Pedidos (Motorizado)",
+        company: "Mediterráneo",
+        gender: "Hombre / Mujer",
+        experience: "Con o sin experiencia",
+        availability: "Tiempo completo (FT)",
+        functions: ["Entrega de productos a las direcciones asignadas", "Verificar comprobantes y controlar pedidos", "Realizar cobros con POS", "Mantener la moto en buenas condiciones"],
+        competencies: ["Vocación de servicio", "Comunicación", "Trabajo en equipo"],
+        dress: "Camisa/Blusa blanca, pantalón negro, zapatillas negras",
+        benefits: "CTS, vacaciones, gratificación, seguro, asignación familiar, escolaridad",
+        other: "Moto propia con SOAT vigente y brevete",
+        sedes: ["Plaza Norte (Independencia)", "Mall del Sur", "Ferrero (La Molina)", "La Rambla (San Borja)", "Aranibar", "La Marina"],
+        emls: ["surquillo", "limanorte", "callao"]
+      },
+      {
+        id: "hornero",
+        name: "Hornero",
+        company: "Mediterráneo",
+        gender: "Hombre",
+        experience: "Deseable en restaurantes o negocios de comida",
+        availability: "Tiempo completo (FT)",
+        functions: ["Asistir en preparaciones", "Limpiar, macerar y hornear pollos a la brasa según receta estándar (sabor, temperatura, textura y presentación)"],
+        competencies: ["Vocación de servicio", "Trabajo en equipo"],
+        dress: "Polo blanco, pantalón y zapatillas",
+        benefits: "CTS, vacaciones, gratificación, seguro, asignación familiar, escolaridad",
+        sedes: ["CC El Polo (Santiago de Surco)", "La Rambla (San Borja)", "Mall Aventura Santa Anita", "La Marina (San Miguel)"],
+        emls: ["surquillo", "limanorte", "callao"]
+      },
+      {
+        id: "auxlimpieza",
+        name: "Auxiliar de Limpieza",
+        company: "Mediterráneo / Don Buffet",
+        gender: "Hombre / Mujer",
+        experience: "Con o sin experiencia",
+        availability: "Tiempo completo (FT)",
+        functions: ["Mantenimiento diario de limpieza, orden y desinfección de áreas", "Lavado de ollas, bandejas y utensilios (según empresa)"],
+        competencies: ["Vocación de servicio", "Trabajo en equipo"],
+        dress: "Polo blanco, pantalón y zapatillas",
+        benefits: "CTS, vacaciones, gratificación, seguro, asignación familiar, escolaridad",
+        other: "Sin límite máximo de edad",
+        sedes: ["Plaza Norte", "Mall del Sur", "La Marina", "Mall Aventura Santa Anita"],
+        emls: ["surquillo", "limanorte", "callao"]
+      },
+      {
+        id: "panadero3",
+        name: "Panadero 3",
+        company: "Panisteria",
+        gender: "Hombre",
+        experience: "Deseable en panaderías",
+        availability: "Tiempo completo (FT)",
+        functions: ["Ayudar en mesa en el labrado de panes", "Mantenimiento y limpieza de áreas"],
+        dress: "Polo blanco, pantalón y zapatillas",
+        benefits: "CTS, vacaciones, gratificación, seguro, asignación familiar, escolaridad",
+        sedes: ["Plaza Norte", "Mall del Sur", "Mall Aventura Santa Anita"],
+        emls: ["surquillo", "limanorte", "callao"]
+      },
+      {
+        id: "panadero2",
+        name: "Panadero 2",
+        company: "Panisteria",
+        gender: "Hombre",
+        experience: "6 meses en panaderías",
+        availability: "Tiempo completo (FT)",
+        functions: ["Amasado y cocción de panes y especialidades", "Apoyo en inventarios rotativos", "Limpieza de áreas"],
+        dress: "Polo blanco, pantalón y zapatillas",
+        benefits: "CTS, vacaciones, gratificación, seguro, asignación familiar, escolaridad",
+        sedes: ["Plaza Norte", "Mall del Sur", "Mall Aventura Santa Anita"],
+        emls: ["surquillo", "limanorte", "callao"]
+      },
+      {
+        id: "panadero1",
+        name: "Panadero 1",
+        company: "Panisteria",
+        gender: "Hombre",
+        experience: "1 año en panaderías",
+        availability: "Tiempo completo (FT)",
+        functions: ["Preparación de panes según receta", "Registro de producción", "Seguimiento de stock e insumos", "Inventarios"],
+        dress: "Polo blanco, pantalón y zapatillas",
+        benefits: "CTS, vacaciones, gratificación, seguro, asignación familiar, escolaridad",
+        sedes: ["CC Plaza Norte + obras según necesidad"],
+        emls: ["limanorte", "callao"]
+      }
+    ];
+
+    // Perfiles GELAN (solo Lima Norte y Callao)
+    const gelanSpecialties = ["Gasfitería", "Albañilería", "Carpintería", "Herrería", "Pintura", "Electricidad"];
+    const gelanLevels = [
+      { level: "Peón", exp: "Mínimo 6 meses en el oficio" },
+      { level: "Oficial", exp: "1 año de experiencia en el oficio" },
+      { level: "Operario", exp: "2 años como oficial en el oficio" }
+    ];
+
+    gelanSpecialties.forEach(spec => {
+      gelanLevels.forEach(lvl => {
+        profiles.push({
+          id: `gelan-${spec.toLowerCase()}-${lvl.level.toLowerCase()}`,
+          name: `${lvl.level} de ${spec}`,
+          company: "GELAN",
+          gender: "Hombre",
+          experience: lvl.exp,
+          availability: "Tiempo completo (FT)",
+          functions: [
+            lvl.level === "Peón" ? "Abastecer materiales, acarreo y apoyo general" :
+            lvl.level === "Oficial" ? "Soporte al operario, habilitar materiales y ejecutar trabajos" :
+            "Organizar equipo, ejecutar actividades técnicas y reportar incidentes"
+          ],
+          dress: "Uniforme completo proporcionado (casco, lentes, zapatos punta de acero, etc.)",
+          benefits: "Según Régimen de Construcción Civil",
+          sedes: ["CC Plaza Norte + obras según necesidad"],
+          emls: ["limanorte", "callao"]
+        });
+      });
+    });
+
+    const FORM_URL = "https://script.google.com/macros/s/AKfycbxhlHnGQfrQhHMEN2eDk1m8_RtnSclaspRvyf3dit-5Km1wWNqraN_SzSVh6uaaVcJ9/exec"; // Reemplazar con la URL del Apps Script
+
+    function renderProfiles(eml) {
+      const container = document.getElementById("profiles");
+      container.innerHTML = "";
+      const filtered = profiles.filter(p => p.emls.includes(eml));
+
+      filtered.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <h3>${p.name}</h3>
+          <div>
+            <span class="badge">${p.company}</span>
+            <span class="badge">${p.gender}</span>
+            <span class="badge">${p.availability}</span>
+          </div>
+          <p style="margin: 0.5rem 0;"><strong>Experiencia:</strong> ${p.experience}</p>
+          <button class="btn-detail" onclick="toggleDetails(this)">Ver detalles</button>
+          <button class="btn-apply" onclick="apply('${p.id}', '${p.name}')">Postular</button>
+          <div class="details">
+            <strong>Funciones principales:</strong>
+            <ul>${p.functions.map(f => `<li>${f}</li>`).join("")}</ul>
+            ${p.competencies ? `<strong>Competencias:</strong> ${p.competencies.join(", ")}<br>` : ""}
+            <strong>Código de vestimenta:</strong> ${p.dress}<br>
+            <strong>Beneficios:</strong> ${p.benefits}<br>
+            ${p.other ? `<strong>Requisito adicional:</strong> ${p.other}<br>` : ""}
+            <strong>Sedes posibles:</strong> ${p.sedes.join(", ")}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleDetails(btn) {
+      const details = btn.nextElementSibling.nextElementSibling;
+      details.classList.toggle("show");
+      btn.textContent = details.classList.contains("show") ? "Ocultar detalles" : "Ver detalles";
+    }
+
+    function apply(id, name) {
+      // Puedes pasar el puesto preseleccionado si el formulario lo soporta (vía query params)
+      window.open(FORM_URL + "?puesto=" + encodeURIComponent(name), "_blank");
+    }
+
+    // Selector EML
+    document.querySelectorAll(".eml-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".eml-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProfiles(btn.dataset.eml);
+      });
+    });
+
+    // Inicial
+    renderProfiles("surquillo");
+  </script>
+</body>
+</html>
